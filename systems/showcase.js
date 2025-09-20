@@ -120,9 +120,10 @@ export function setupShowcaseAnimation() {
     if (showcaseFish) {
         // lock fish at hand; animate only tail + body segments for a held wiggle
         const wiggle = { t: 0 };
+        const lin = (TWEEN.Easing?.Linear?.None) || ((k)=>k);
         const tw = new TWEEN.Tween(wiggle)
           .to({ t: Math.PI * 2 }, 1200)
-          .easing(easingInOut)
+          .easing(lin)
           .onUpdate(() => {
               if (!showcaseFish) { try { tw.stop(); } catch {} return; }
               const ud = showcaseFish.userData || {};
@@ -139,7 +140,7 @@ export function setupShowcaseAnimation() {
               }
           })
           .repeat(Infinity)
-          .yoyo(true)
+          .onRepeat(()=>{ wiggle.t = 0; })
           .start();
     }
 }
