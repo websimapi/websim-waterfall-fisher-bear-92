@@ -60,6 +60,7 @@ function grabAndThrow(fish, bear) {
     const arm = bear.getObjectByName(side==='right'?'rightArm':'leftArm') || bear.getObjectByName(side==='right'?'leftArm':'rightArm');
     if (!arm || !arm.rotation) return;
     const isRight = arm?.name === 'rightArm';
+    const dir = isRight ? 1 : -1; // +X for right-hand throws, -X for left-hand
     fish.userData.velocity.set(0,0,0); fish.userData.pattern = 'held';
     if (fish.parent) fish.parent.remove(fish); hand.add(fish);
     fish.position.set(0.08 * (isRight?1:-1), -0.35, 0.30);
