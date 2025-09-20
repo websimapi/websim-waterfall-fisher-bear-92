@@ -90,7 +90,7 @@ function grabAndThrow(fish, bear) {
         if (fish.parent) hand.remove(fish), scene.add(fish);
         fish.position.copy(wp); fish.quaternion.copy(wq);
         fish.userData.thrown = true;
-        const dir = isRight?1:-1;
+        fish.userData.pattern = 'thrown'; // ensure update loop applies throw physics
         fish.userData.velocity = new THREE.Vector3(0.22*dir, 0.36, 0.06);
         fish.userData.angularVel = new THREE.Vector3((Math.random()*0.8-0.4), (Math.random()*1.6-0.8)*dir, (Math.random()*1.0-0.5));
         playSFX(sounds.whoosh);

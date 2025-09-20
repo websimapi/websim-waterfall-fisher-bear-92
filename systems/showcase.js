@@ -162,6 +162,7 @@ export function throwShowcaseFish(done) {
         if (showcaseFish.parent) hand.remove(showcaseFish), scene.add(showcaseFish);
         showcaseFish.position.copy(wp); showcaseFish.quaternion.copy(wq);
         showcaseFish.userData.thrown = true;
+        showcaseFish.userData.pattern = 'thrown'; // switch off 'held' so throw anim updates
         showcaseFish.userData.velocity = new THREE.Vector3(-0.22, 0.36, 0.06);
         showcaseFish.userData.angularVel = new THREE.Vector3((Math.random()*0.8-0.4), (Math.random()*1.6-0.8), (Math.random()*1.0-0.5));
         (async ()=>{ try { await initAudio(); } catch {} playSFX(sounds.whoosh); })();
